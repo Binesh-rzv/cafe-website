@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>کافه بینش</title>
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="intro" id="intro">
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="intro-content">
+        <h1><span><i>کافه</i></span> <span><i>بینش</i></span></h1>
+        <div class="intro-line"></div>
+        <p class="intro-tagline">هر سفر از یک جایی شروع می‌شود</p>
+    </div>
+</div>
+
+<header>
+    <nav class="navbar">
+        <h1>کافه بینش</h1>
+        <ul>
+            <li><a href="#home">خانه</a></li>
+            <li><a href="#about">درباره ما</a></li>
+            <li><a href="#menu">منو</a></li>
+            <li><a href="#contact">تماس</a></li>
+            <li><button class="theme-toggle" id="themeToggle" type="button" aria-label="تغییر حالت روشن و تاریک"></button></li>
+                    </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <p>به کافه بینش خوش آمدید</p>
+            <h2>هر سفر<br>از یک جایی شروع می‌شود.</h2>
+            <a href="#menu" class="btn">مشاهده منو</a>
+        </div>
+        <div class="stack" id="stack" aria-hidden="true">
+            <div class="photo" data-pos="0"><img src="images/hero-1.jpg" alt=""></div>
+            <div class="photo" data-pos="1"><img src="images/hero-2.jpg" alt=""></div>
+            <div class="photo" data-pos="2"><img src="images/hero-3.jpg" alt=""></div>
+            <div class="photo" data-pos="3"><img src="images/hero-4.jpg" alt=""></div>
+            <div class="photo" data-pos="4"><img src="images/hero-5.jpg" alt=""></div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2>درباره ما</h2>
+        <p>
+            کافه بینش یک کافه کوچک است با یک ایده ساده: اولین فنجان روز باید بهترین فنجان باشد.
+            قهوه را در حجم کم برشته می‌کنیم، هر صبح شیرینی تازه می‌پزیم و بار ما برای هر کسی که
+            به جایی برای شروع نیاز دارد باز است.
+        </p>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="menu-heading">
+            <p>منوی ما</p>
+            <h2>منو را کشف کنید</h2>
+            <span>با عشق آماده می‌شود، با مهربانی سرو می‌شود.</span>
+        </div>
+
+        <div class="categories">
+            <button class="category active" data-category="all">همه</button>
+            <button class="category" data-category="coffee">قهوه</button>
+            <button class="category" data-category="cold">نوشیدنی سرد</button>
+            <button class="category" data-category="hot">نوشیدنی گرم</button>
+            <button class="category" data-category="dessert">دسر</button>
+            <button class="category" data-category="breakfast">صبحانه</button>
+            <button class="category" data-category="special">پیشنهاد ویژه</button>
+        </div>
+
+        <div class="menu-container">
+            <div class="menu-card" data-category="coffee">
+                <img src="images/espresso.jpg" alt="اسپرسو">
+                <div class="menu-info"><h3>اسپرسو</h3><p>قهوه غلیظ ایتالیایی.</p>
+                <div class="menu-bottom"><span data-price="100000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="coffee">
+                <img src="images/latte.jpg" alt="لاته">
+                <div class="menu-info"><h3>لاته کلاسیک</h3><p>اسپرسو با شیر بخارداده.</p>
+                <div class="menu-bottom"><span data-price="160000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="coffee">
+                <img src="images/cappuccino.jpg" alt="کاپوچینو">
+                <div class="menu-info"><h3>کاپوچینو</h3><p>اسپرسو با فوم شیر کرمی.</p>
+                <div class="menu-bottom"><span data-price="150000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="cold">
+                <img src="images/iced-latte.jpg" alt="آیس لاته">
+                <div class="menu-info"><h3>آیس لاته</h3><p>قهوه سرد و با طراوت.</p>
+                <div class="menu-bottom"><span data-price="180000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="cold">
+                <img src="images/mojito.jpg" alt="موهیتو">
+                <div class="menu-info"><h3>موهیتو کلاسیک</h3><p>نعناع تازه و لیمو.</p>
+                <div class="menu-bottom"><span data-price="170000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="hot">
+                <img src="images/hot-chocolate.jpg" alt="هات چاکلت">
+                <div class="menu-info"><h3>هات چاکلت</h3><p>شکلات غلیظ و کرمی.</p>
+                <div class="menu-bottom"><span data-price="160000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="dessert">
+                <img src="images/brownie.jpg" alt="براونی">
+                <div class="menu-info"><h3>براونی شکلاتی</h3><p>دسر شکلاتی خانگی.</p>
+                <div class="menu-bottom"><span data-price="120000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="breakfast">
+                <img src="images/pancake.jpg" alt="پنکیک">
+                <div class="menu-info"><h3>پنکیک کلاسیک</h3><p>پنکیک تازه با عسل.</p>
+                <div class="menu-bottom"><span data-price="220000"></span></div></div>
+            </div>
+            <div class="menu-card" data-category="special">
+                <img src="images/special.jpg" alt="کمبو ویژه">
+                <div class="menu-info"><h3>کمبو ویژه</h3><p>قهوه و دسر در کنار هم.</p>
+                <div class="menu-bottom"><span data-price="250000"></span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>ما را پیدا کنید</h2>
+        <div class="contact-grid">
+            <div><h3>آدرس</h3><p>آدرس کافه را اینجا بنویسید</p></div>
+            <div><h3>ساعت کاری</h3><p>هر روز، ۸ صبح تا ۱۱ شب</p></div>
+            <div><h3>تلفن</h3><p dir="ltr">۰۰۰ ۰۰۰۰ ۰۰۰۰</p></div>
+        </div>
+    </section>
+</main>
+
+
+<script src="script.js"></script>
+</body>
+</html>
